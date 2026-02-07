@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sanae, Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 420px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      font-weight: bold;
+      transform: scale(1);
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #333;
+    }
+
+    #yesBtn:hover {
+      box-shadow: 0 0 25px rgba(255,77,109,0.7);
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-300px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .final-message {
+      animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>💖 Sanae, Will You Be My Valentine? 💖</h1>
+    <p>
+      Warning ⚠️<br>
+      Clicking “No” may result in the “Yes” button becoming dangerously cute.
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 😍</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+    const heartsContainer = document.getElementById("hearts");
+
+    let scale = 1;
+
+    noBtn.addEventListener("click", () => {
+      scale += 0.25;
+      yesBtn.style.transform = `scale(${scale})`;
+      yesBtn.textContent = "YES YES YES 💕";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      card.innerHTML = `
+        <h1 class="final-message">💘 YAAAAAY!!! 💘</h1>
+        <p class="final-message">
+          Sanae said YES 🥰<br><br>
+          I officially won at life 💖<br>
+          Get ready for hugs, laughs, and unlimited love 😘
+        </p>
+      `;
+      startHearts();
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = ["❤️","💖","💘","💕"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>
